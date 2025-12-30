@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Shop</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    
+   
+  </head>
+
+  <body class="font-poppins">
+    <header>
+      <!-- Navbar Mobile -->
+      <nav class="min-[1150px]:hidden">
+        <!-- drawer init and show -->
+
+        <div class="container mx-auto px-4">
+          <div
+            class="flex max-w-7xl flex-wrap items-center justify-between py-4"
+          >
+            <a href="#" class="flex items-center rtl:space-x-reverse">
+              <img
+                src="image/logo.png"
+                class="max-sm:h-9"
+                alt="Flowbite Logo"
+              />
+            </a>
+
+            <div
+              class="flex space-x-3 lg:order-2 lg:space-x-0 rtl:space-x-reverse"
+            >
+              <button
+                class="group relative w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-green-400 py-5 text-green-400 transition-all duration-300 ease-in-out max-sm:hidden"
+              >
+                <span
+                  class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-800 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                  >Book_Now
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square ml-1 text-base"
+                  ></i
+                ></span>
+                <span
+                  class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                  >Book_Now
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square ml-1 text-base"
+                  ></i>
+                </span>
+              </button>
+
+              <button
+                class=""
+                type="button"
+                data-drawer-target="drawer-navigation"
+                data-drawer-show="drawer-navigation"
+                aria-controls="drawer-navigation"
+              >
+                <svg
+                  class="h-9 w-9 font-normal text-gray-800 dark:text-white"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="2"
+                    d="M5 7h14M5 12h14M5 17h14"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- drawer component -->
+        <div
+          id="drawer-navigation"
+          class="fixed top-0 left-0 z-40 h-screen w-80 -translate-x-full overflow-y-auto bg-white p-4 transition-transform dark:bg-gray-800"
+          tabindex="-1"
+          aria-labelledby="drawer-navigation-label"
+        >
+          <a href="#">
+            <img class="mt-5 mb-5 max-sm:h-9" src="image/logo.png" alt="logo"
+          /></a>
+          <button
+            type="button"
+            data-drawer-hide="drawer-navigation"
+            aria-controls="drawer-navigation"
+            class="absolute end-2.5 top-2.5 inline-flex items-center rounded-lg bg-transparent p-1.5 text-sm text-gray-400 hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-6 w-6"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              ></path>
+            </svg>
+            <span class="sr-only">Close menu</span>
+          </button>
+
+          <div class="overflow-y-auto py-4">
+            <ul class="space-y-2 text-lg font-normal">
+              <li>
+                <a
+                  href="#"
+                  class="group flex items-center rounded-lg p-2 text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                >
+                  <span class="ms-3">Home</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="group flex items-center rounded-lg p-2 text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                >
+                  <span class="ms-3">About US</span>
+                </a>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  class="group flex w-full items-center rounded-lg p-2 text-base text-gray-900 transition duration-75 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                  aria-controls="dropdown-example"
+                  data-collapse-toggle="dropdown-example"
+                >
+                  <span
+                    class="ms-3 flex-1 text-left text-lg whitespace-nowrap rtl:text-right"
+                    >Rental</span
+                  >
+                  <svg
+                    class="h-3 w-3"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 10 6"
+                  >
+                    <path
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="m1 1 4 4 4-4"
+                    />
+                  </svg>
+                </button>
+                <ul id="dropdown-example" class="hidden space-y-2 py-2">
+                  <li>
+                    <a
+                      href="#"
+                      class="group flex w-full items-center rounded-lg p-2 pl-11 text-gray-900 transition duration-75 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                      >Rental</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      class="group flex w-full items-center rounded-lg p-2 pl-11 text-gray-900 transition duration-75 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                      >Rental Sidebar</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      class="group flex w-full items-center rounded-lg p-2 pl-11 text-gray-900 transition duration-75 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                      >Vehicle Details</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="group flex w-full items-center rounded-lg p-2 text-base text-gray-900 transition duration-75 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                  aria-controls="dropdown-new"
+                  data-collapse-toggle="dropdown-new"
+                >
+                  <span
+                    class="ms-3 flex-1 text-left text-lg whitespace-nowrap rtl:text-right"
+                    >Booking</span
+                  >
+                  <svg
+                    class="h-3 w-3"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 10 6"
+                  >
+                    <path
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="m1 1 4 4 4-4"
+                    />
+                  </svg>
+                </button>
+                <ul id="dropdown-new" class="hidden space-y-2 py-2">
+                  <li>
+                    <a
+                      href="#"
+                      class="group flex w-full items-center rounded-lg p-2 pl-11 text-gray-900 transition duration-75 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                      >Booking</a
+                    >
+                  </li>
+
+                  <li>
+                    <a
+                      href="#"
+                      class="group flex w-full items-center rounded-lg p-2 pl-11 text-gray-900 transition duration-75 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                      >Book Now</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li>
+                <a
+                  href="#"
+                  class="group flex items-center rounded-lg p-2 text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                >
+                  <span class="ms-3">Blogs</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="group flex items-center rounded-lg p-2 text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                >
+                  <span class="ms-3">Contact US</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Navbar laptop -->
+      <nav class="max-[1150px]:hidden">
+        <div
+          class="container mx-auto flex items-center justify-between px-4 py-5"
+        >
+          <div class="logo">
+            <a href="#"><img src="image/logo.png" alt="" /></a>
+          </div>
+
+          <div>
+            <ul class="flex space-x-8 text-xl font-semibold">
+              <li class="hover-nav duration-200 hover:text-blue-700">
+                <a href="#">Home</a>
+              </li>
+              <li class="hover-nav duration-200 hover:text-blue-700">
+                <a href="#">About US</a>
+              </li>
+              <li class="group">
+                <a
+                  class="hover-nav bg-white pb-4 duration-200 hover:text-blue-700"
+                  href="#"
+                  >Rental</a
+                >
+
+                <div class="relative text-sm font-normal">
+                  <ul
+                    class="invisible absolute w-52 -translate-y-0 rounded-lg bg-gray-100 duration-300 group-hover:visible group-hover:translate-y-3"
+                  >
+                    <li
+                      class="hover-dow rounded-lg px-5 py-2 duration-200 hover:bg-blue-700 hover:text-white"
+                    >
+                      <a href="#">Rental</a>
+                    </li>
+                    <li
+                      class="hover-dow rounded-lg px-5 py-2 duration-200 hover:bg-blue-700 hover:text-white"
+                    >
+                      <a href="#">Rental Sidebar</a>
+                    </li>
+                    <li
+                      class="hover-dow rounded-lg px-5 py-2 duration-200 hover:bg-blue-700 hover:text-white"
+                    >
+                      <a href="#">Vehicle detail</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="hover-nav duration-200 hover:text-blue-700">
+                <a href="#">Booking</a>
+              </li>
+              <li class="group">
+                <a
+                  class="hover-nav bg-white pb-4 duration-200 hover:text-blue-700"
+                  href="#"
+                  >Blogs</a
+                >
+                <div class="relative text-sm font-normal">
+                  <ul
+                    class="invisible absolute w-52 -translate-y-0 rounded-lg bg-gray-100 duration-300 group-hover:visible group-hover:translate-y-3"
+                  >
+                    <li
+                      class="hover-dow rounded-lg px-5 py-2 duration-200 hover:bg-blue-700 hover:text-white"
+                    >
+                      <a href="#">Blogs</a>
+                    </li>
+                    <li
+                      class="hover-dow rounded-lg px-5 py-2 duration-200 hover:bg-blue-700 hover:text-white"
+                    >
+                      <a href="#">Blogs Detail</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="hover-nav duration-200 hover:text-blue-700">
+                <a href="#">Contact US</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="text-lg font-semibold">
+            <button
+              class="group relative w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out"
+            >
+              <span
+                class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                >Book_Now
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square ml-1 text-base"
+                ></i
+              ></span>
+              <span
+                class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                >Book_Now
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square ml-1 text-base"
+                ></i>
+              </span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="mt-20 max-h-screen max-sm:mt-10">
+        <div class="container mx-auto px-4">
+          <div class="pb-4 text-center">
+            <h1
+              class="text-[52px] leading-[82px] tracking-wider max-lg:text-[46px] max-sm:text-2xl/normal max-sm:leading-[35px] max-sm:font-semibold max-sm:tracking-wide md:font-semibold"
+            >
+              Seamless Travel With Fast <br />
+              <span class="text-blue-500">RapidRide</span> Car Rental
+            </h1>
+          </div>
+
+          <div class="relative bg-cover">
+            <div
+              class="absolute top-3 left-0 space-x-2 mask-center text-center font-semibold"
+            >
+              <button
+                class="group relative mb-5 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out"
+              >
+                <span
+                  class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                  >Views All Car
+                  <i class="fa-solid fa-car"></i>
+                </span>
+                <span
+                  class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                  >Views All Car
+                  <i class="fa-solid fa-car"></i>
+                </span>
+              </button>
+              <button
+                class="group relative mb-4 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out"
+              >
+                <span
+                  class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 px-2 py-5 text-blue-600 transition-all duration-300 ease-in-out group-hover:-top-full"
+                  >Contact US
+                  <i class="fa-solid fa-car"></i>
+                </span>
+                <span
+                  class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                  >Contact US
+                  <i class="fa-solid fa-car"></i>
+                </span>
+              </button>
+
+              <img
+                class="min-[429px]:mt-3"
+                src="image/hero-banner.png"
+                alt=""
+              />
+            </div>
+
+            <img
+              class="mx-auto md:w-lg lg:w-[60%]"
+              src="image/banner-World_Map.png"
+              alt=""
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="detail mt-20 max-[375px]:mt-36 sm:mt-44 lg:mt-64">
+        <div class="container mx-auto px-4 max-sm:text-sm">
+          <div class="grid h-full w-full grid-cols-12 gap-x-6 gap-y-4">
+            <div
+              class="col-span-12 row-span-1 items-center rounded-[10px] bg-blue-100 py-4 max-sm:space-y-2 sm:flex"
+            >
+              <p class="px-5 text-[#232429] sm:w-1/2">
+                Pick Up Location <br />
+                <span class="text-[13px] text-[#5b606e] sm:text-[15px]"
+                  ><i
+                    class="fa-solid fa-location-dot mt-1 pr-3 text-[20px] text-blue-500"
+                  ></i
+                  >Pick Up Location</span
+                >
+              </p>
+
+              <p
+                class="border-gray-600 px-5 text-[#232429] sm:w-1/2 sm:border-s-[3px]"
+              >
+                Drop Up Location <br />
+                <span class="text-[13px] text-[#5b606e] sm:text-[15px]"
+                  ><i
+                    class="fa-solid fa-location-dot mt-1 pr-3 text-[20px] text-blue-500"
+                  ></i
+                  >Drop Up Location</span
+                >
+              </p>
+            </div>
+
+            <div
+              class="col-span-12 row-span-1 items-center rounded-[10px] bg-blue-100 py-4 max-sm:my-auto sm:flex lg:col-span-6"
+            >
+              <p class="px-5 text-[#232429] sm:w-1/2">
+                Pick Up Date <br />
+                <span class="text-[#5b606e] sm:text-[15px]"
+                  ><i
+                    class="fa-regular fa-calendar-days mt-1 pr-3 text-[20px] text-blue-500"
+                  ></i
+                  >Select Date</span
+                >
+              </p>
+
+              <p
+                class="px-5 pt-2 text-[#5b606e] sm:w-1/2 sm:border-s-[3px] sm:py-5"
+              >
+                <i
+                  class="fa-regular fa-clock mt-1 pr-3 text-[20px] text-blue-500"
+                ></i>
+                Time (Optional)
+              </p>
+            </div>
+
+            <div
+              class="col-span-12 row-span-1 mt-0 items-center rounded-[10px] bg-blue-100 py-4 max-sm:my-auto sm:flex lg:col-span-6"
+            >
+              <p class="px-5 text-[#232429] sm:w-1/2">
+                Drop Up Date <br />
+                <span class="text-[#5b606e] sm:text-[15px]"
+                  ><i
+                    class="fa-regular fa-calendar-days mt-1 pr-3 text-[20px] text-blue-500"
+                  ></i
+                  >Select Date</span
+                >
+              </p>
+              <p
+                class="flex items-center px-5 pt-2 text-[#5b606e] sm:w-1/2 sm:border-s-[3px] sm:py-5"
+              >
+                <i
+                  class="fa-regular fa-clock mt-1 pr-3 text-[20px] text-blue-500"
+                ></i>
+                Time (Optional)
+              </p>
+            </div>
+
+            <div
+              class="col-span-12 row-span-1 mt-2 mb-12 text-center max-sm:mb-5"
+            >
+              <button
+                class="group relative w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out"
+              >
+                <span
+                  class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                  >Search Now
+                  <i class="fa-solid fa-magnifying-glass ml-1 text-base"></i
+                ></span>
+                <span
+                  class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                  >Search Now
+
+                  <i class="fa-solid fa-magnifying-glass ml-1 text-base"></i>
+                </span>
+              </button>
+            </div>
+
+            <div
+              class="row-span-1 rounded-[10px] bg-blue-100 text-center max-sm:col-span-12 max-sm:px-7 max-sm:py-4 sm:col-span-6 sm:px-12 sm:py-4 lg:col-span-4 lg:px-14 lg:py-5"
+            >
+              <h class="font-semibold max-sm:text-[28px] sm:text-3xl"
+                >3+ Years</h
+              >
+              <p
+                class="text-center text-[13px] text-[#5b606e] max-sm:mt-4 sm:mt-5 lg:mt-7 lg:text-[15px]"
+              >
+                Lorem ipsum dolor sit amet consectetur. Velit amet quam
+                tristique aliquet urna proin nam pellentesque risus.
+              </p>
+            </div>
+
+            <div
+              class="row-span-1 rounded-[10px] bg-blue-700 text-center text-white max-sm:col-span-12 max-sm:px-7 max-sm:py-4 sm:col-span-6 sm:px-12 sm:py-4 lg:col-span-4 lg:px-14 lg:py-5"
+            >
+              <h class="text-3xl font-semibold max-sm:text-[28px]">100+ Car</h>
+              <p class="text-[13px] max-sm:mt-4 sm:mt-5 lg:mt-7 lg:text-[15px]">
+                Lorem ipsum dolor sit amet consectetur. Velit amet quam
+                tristique aliquet urna proin nam pellentesque risus.
+              </p>
+            </div>
+
+            <div
+              class="row-span-1 rounded-[10px] bg-blue-100 text-center max-sm:col-span-12 max-sm:px-7 max-sm:py-4 sm:col-span-6 sm:col-start-4 sm:px-12 sm:py-4 lg:col-span-4 lg:px-14 lg:py-5"
+            >
+              <h class="text-3xl font-semibold max-sm:text-[28px] lg:text-3xl"
+                >1500+ Customer</h
+              >
+              <p
+                class="text-[13px] text-[#5b606e] max-sm:mt-4 sm:mt-5 lg:mt-7 lg:text-[15px]"
+              >
+                Lorem ipsum dolor sit amet consectetur. Velit amet quam
+                tristique aliquet urna proin nam pellentesque risus.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="top-sell mt-10">
+        <div class="container mx-auto px-4">
+          <div class="flex h-10 items-center justify-between">
+            <h1
+              class="font-semibold max-[395px]:mt-10 max-sm:text-2xl sm:text-[33px] lg:text-[41px]"
+            >
+              Top Pick Vehicle This Month
+            </h1>
+
+            <button
+              class="group relative w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out max-sm:hidden"
+            >
+              <span
+                class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                >See All Car <i class="fa-solid fa-car"></i
+              ></span>
+              <span
+                class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                >See All Car
+
+                <i class="fa-solid fa-car"></i>
+              </span>
+            </button>
+          </div>
+          <p
+            class="text-[13px] text-[#5b606e] max-[391px]:mt-10 sm:mt-4 sm:mb-10 sm:w-[420px]"
+          >
+            Lorem ipsum dolor sit amet consectetur. Ut porttitor proin id sem
+            lacus volutpat. Bibendum metus in imperdiet sed habitant.
+          </p>
+
+          <button
+            class="group relative my-5 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out sm:hidden"
+          >
+            <span
+              class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+              >See All Car <i class="fa-solid fa-car"></i
+            ></span>
+            <span
+              class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+              >See All Car
+
+              <i class="fa-solid fa-car"></i>
+            </span>
+          </button>
+
+          <div class="grid h-full w-full auto-rows-max grid-cols-12 gap-5">
+            <div
+              class="col-span-12 rounded-2xl md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/iamge.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Toyotal Camry</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div
+              class="col-span-12 rounded-2xl md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/image2.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Chevrolet</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div
+              class="col-span-12 rounded-2xl md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/iamge3.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Porsche Panamera</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div
+              class="col-span-12 rounded-2xl max-2xl:hidden max-lg:block md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/iamge4.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Ford F-150S</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-20 lg:mt-24">
+        <div class="container mx-auto px-4">
+          <div class="grid h-full w-full auto-rows-max grid-cols-12 gap-7">
+            <div class="col-span-12 max-lg:-ml-[49px] lg:col-span-6 lg:-ml-4">
+              <img src="image/pngwing-17.png" alt="" />
+            </div>
+
+            <div class="col-span-12 lg:col-span-6">
+              <h2
+                class="font-semibold max-sm:pb-3 max-sm:text-2xl sm:text-[33px] lg:text-[41px]"
+              >
+                Your Gateway to Seamless Adventures
+              </h2>
+              <p class="text-sm text-[#5b606e]">
+                Embark on your journey with ease and flexibility through
+                RapidRide, your premier destination for rental cars. Whether
+                you're planning a cross-country road trip, a weekend getaway, or
+                simply need a reliable ride for your daily commute, RapidRide
+                has you covered.
+              </p>
+              <div class="my-5 max-sm:space-y-5 sm:flex">
+                <div class="sm:w-1/2">
+                  <h4 class="text-[17px] font-semibold">
+                    <i
+                      class="fa-solid fa-plane-up mr-3 text-xl text-sky-700"
+                    ></i
+                    >Ariport Pick-ups.
+                  </h4>
+                  <p class="ml-8 pr-5 text-[14px] text-[#5b606e]">
+                    Embark on your journey with ease and flexibility through
+                    RapidRide.
+                  </p>
+                </div>
+                <div class="sm:w-1/2">
+                  <h4 class="text-[17px] font-semibold">
+                    <i class="fa-solid fa-globe mr-3 text-xl text-sky-700"></i
+                    >Global Network.
+                  </h4>
+                  <p class="ml-8 pr-5 text-[14px] text-[#5b606e]">
+                    Embark on your journey with ease and flexibility through
+                    RapidRide.
+                  </p>
+                </div>
+              </div>
+              <div class="my-5 max-sm:space-y-5 sm:flex">
+                <div class="sm:w-1/2">
+                  <h4 class="text-[17px] font-semibold">
+                    <i
+                      class="fa-solid fa-user-lock mr-3 text-xl text-sky-700"
+                    ></i
+                    >Secure Payment Method.
+                  </h4>
+                  <p class="ml-8 pr-5 text-[14px] text-[#5b606e]">
+                    Embark on your journey with ease and flexibility through
+                    RapidRide.
+                  </p>
+                </div>
+                <div class="sm:w-1/2">
+                  <h4 class="text-[17px] font-semibold">
+                    <i
+                      class="fa-solid fa-car-side mr-3 text-xl text-sky-700"
+                    ></i
+                    >Clean And Sanitized Cars.
+                  </h4>
+                  <p class="ml-8 pr-5 text-[14px] text-[#5b606e]">
+                    Embark on your journey with ease and flexibility through
+                    RapidRide.
+                  </p>
+                </div>
+              </div>
+              <button
+                class="group relative my-5 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-sky-700 py-5 text-green-400 transition-all duration-300 ease-in-out"
+              >
+                <span
+                  class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                  >About Us <i class="fa-solid fa-car"></i
+                ></span>
+                <span
+                  class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                  >See All Car
+
+                  <i class="fa-solid fa-car"></i>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ride sm:mt-7 lg:mt-20">
+        <div class="container mx-auto px-4">
+          <div class="flex h-10 items-center justify-between">
+            <h1
+              class="font-semibold max-[395px]:mt-10 max-sm:text-2xl sm:text-[33px] lg:text-[41px]"
+            >
+              Choose Your Ride
+            </h1>
+
+            <button
+              class="group relative w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out max-sm:hidden"
+            >
+              <span
+                class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                >See All Car <i class="fa-solid fa-car"></i
+              ></span>
+              <span
+                class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                >See All Car
+
+                <i class="fa-solid fa-car"></i>
+              </span>
+            </button>
+          </div>
+          <p
+            class="text-[13px] text-[#5b606e] max-[391px]:mt-10 sm:mt-4 sm:mb-10 sm:w-[420px]"
+          >
+            Lorem ipsum dolor sit amet consectetur. Ut porttitor proin id sem
+            lacus volutpat. Bibendum metus in imperdiet sed habitant.
+          </p>
+
+          <button
+            class="group relative my-5 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-green-400 transition-all duration-300 ease-in-out sm:hidden"
+          >
+            <span
+              class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-blue-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+              >See All Car <i class="fa-solid fa-car"></i
+            ></span>
+            <span
+              class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white text-blue-600 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+              >See All Car
+
+              <i class="fa-solid fa-car"></i>
+            </span>
+          </button>
+
+          <div class="grid h-full w-full auto-rows-max grid-cols-12 gap-5">
+            <div
+              class="col-span-12 rounded-2xl md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/iamge.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Toyotal Camry</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div
+              class="col-span-12 rounded-2xl md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/image2.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Chevrolet</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div
+              class="col-span-12 rounded-2xl md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/iamge3.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Porsche Panamera</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div
+              class="col-span-12 rounded-2xl max-2xl:hidden max-lg:block md:col-span-6 xl:col-span-4 2xl:col-span-3"
+            >
+              <div
+                class="card group rounded-2xl bg-blue-100 p-4 duration-300 hover:bg-sky-700"
+              >
+                <a href="#">
+                  <div class="card-header">
+                    <img src="image/iamge4.png" alt="" />
+                  </div>
+                  <div class="card-body duration-300 group-hover:text-white">
+                    <h3 class="text-2xl font-semibold">Ford F-150S</h3>
+                    <p class="mb-2.5 text-sm">Available</p>
+                    <i class="fa-regular fa-star text-[16px]"
+                      ><span class="px-2">4.8</span></i
+                    ><i class="fa-solid fa-car"><span class="px-2">4</span></i>
+                  </div>
+                  <div
+                    class="card-footer mt-2 flex items-center justify-between duration-300 group-hover:text-white"
+                  >
+                    <div>
+                      <span class="text-sm">starts from</span>
+                      <h3 class="text-[20px] font-semibold">$69 / Hour</h3>
+                    </div>
+
+                    <button
+                      class="group relative h-7 w-40 cursor-pointer overflow-hidden rounded-lg border border-solid border-blue-500 py-5 text-sm font-medium text-green-400 transition-all duration-300 ease-in-out"
+                    >
+                      <span
+                        class="absolute top-1/2 left-1/2 inline-block w-40 -translate-x-1/2 -translate-y-1/2 bg-sky-700 px-2 py-5 text-white transition-all duration-300 ease-in-out group-hover:-top-full"
+                        >Book Now <i class="fa-regular fa-calendar-days"></i
+                      ></span>
+                      <span
+                        class="absolute -bottom-full left-1/2 inline-block w-40 -translate-x-1/2 translate-y-1/2 bg-white px-2 py-5 text-sky-700 transition-all duration-300 ease-in-out group-hover:bottom-1/2"
+                        >Book Now
+
+                        <i class="fa-regular fa-calendar-days"></i>
+                      </span>
+                    </button>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wide mt-8 sm:mt-10 lg:mt-20">
+        <div class="container mx-auto px-4">
+          <div class="max-sm:mb-9">
+            <h2
+              class="font-semibold max-[395px]:mt-10 max-sm:text-2xl sm:text-[33px] lg:text-[41px]"
+            >
+              Wide Range Of Vehicle
+            </h2>
+            <p
+              class="text-[13px] text-[#5b606e] max-sm:mt-4 sm:mt-2 sm:mb-10"
+            >
+              Lorem ipsum dolor sit amet consectetur. Velit amet quam tristique
+              aliquet urna proin nam pellentesque risus
+            </p>
+          </div>
+
+          <div class="grid h-full w-full auto-rows-max grid-cols-12 gap-6">
+
+            <div class="group col-span-12 sm:col-span-6 lg:col-span-4">
+              <div
+                class="card rounded-2xl bg-blue-100 p-4 duration-200 group-hover:bg-sky-700"
+              >
+                <a href="#">
+                  <h3
+                    class="text-2xl font-semibold duration-200 group-hover:text-white"
+                  >
+                    Electric
+                  </h3>
+                  <img src="image/image5.png" alt="" />
+                </a>
+              </div>
+            </div>
+
+            <div class="group col-span-12 sm:col-span-6 lg:col-span-4">
+              <div
+                class="card rounded-2xl bg-blue-100 p-4 duration-200 group-hover:bg-sky-700"
+              >
+                <a href="#">
+                  <h3
+                    class="text-2xl font-semibold duration-200 group-hover:text-white"
+                  >
+                    Sedan
+                  </h3>
+                  <img src="image/image6.png" alt="" />
+                </a>
+              </div>
+            </div>
+
+            <div class="group col-span-12 sm:col-span-6 lg:col-span-4">
+              <div
+                class="card rounded-2xl bg-blue-100 p-4 duration-200 group-hover:bg-sky-700"
+              >
+                <a href="#">
+                  <h3
+                    class="text-2xl font-semibold duration-200 group-hover:text-white"
+                  >
+                    Suv
+                  </h3>
+                  <img src="image/image7.png" alt="" />
+                </a>
+              </div>
+            </div>
+
+            <div class="group col-span-12 sm:col-span-6 lg:col-span-4">
+              <div
+                class="card rounded-2xl bg-blue-100 p-4 duration-200 group-hover:bg-sky-700"
+              >
+                <a href="#">
+                  <h3
+                    class="text-2xl font-semibold duration-200 group-hover:text-white"
+                  >
+                    Pick-UP
+                  </h3>
+                  <img src="image/image8.png" alt="" />
+                </a>
+              </div>
+            </div>
+
+            <div class="group col-span-12 sm:col-span-6 lg:col-span-4">
+              <div
+                class="card rounded-2xl bg-blue-100 p-4 duration-200 group-hover:bg-sky-700"
+              >
+                <a href="#">
+                  <h3
+                    class="text-2xl font-semibold duration-200 group-hover:text-white"
+                  >
+                    Hatch Back
+                  </h3>
+                  <img src="image/image9.png" alt="" />
+                </a>
+              </div>
+            </div>
+
+            <div class="group col-span-12 sm:col-span-6 lg:col-span-4">
+              <div
+                class="card rounded-2xl bg-blue-100 p-4 duration-200 group-hover:bg-sky-700"
+              >
+                <a href="#">
+                  <h3
+                    class="text-2xl font-semibold duration-200 group-hover:text-white"
+                  >
+                    Van
+                  </h3>
+                  <img src="image/image10.png" alt="" />
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      
+
+      <section class="h-screen"></section>
+    </main>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  </body>
+</html>
